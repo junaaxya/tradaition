@@ -1,0 +1,89 @@
+/*
+Stylesheet untuk 360 Viewer
+Save as: css/viewer360.css
+*/
+
+.viewer-modal {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+.viewer-content {
+    background-color: var(--bg-cream);
+    margin: 10% auto;
+    padding: 25px;
+    border: var(--border-style);
+    border-radius: var(--card-radius);
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 8px 0 var(--border-dark);
+    animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.viewer-close-btn {
+    color: var(--text-dark);
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: var(--transition);
+}
+
+.viewer-close-btn:hover {
+    color: var(--accent-yellow);
+    transform: scale(1.1);
+}
+
+.viewer-content h3 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.viewer-image-container {
+    width: 100%;
+    padding-top: 100%; /* Membuat rasio 1:1 */
+    position: relative;
+    background: var(--card-tan);
+    border: var(--border-style);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.viewer-image-container:active {
+    cursor: grabbing;
+}
+
+.viewer-sprite {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover; /* Ini akan diubah oleh JS */
+    background-repeat: no-repeat;
+}
+
+.viewer-instructions {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    opacity: 0.8;
+}

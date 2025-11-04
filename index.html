@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="TradAItion - Platform Cerdas Berbasis Deep Learning untuk Klasifikasi dan Generasi Baju Adat Nusantara"
+        />
+        <meta
+            name="keywords"
+            content="AI, Deep Learning, Baju Adat, Budaya Indonesia, Nusantara, Computer Vision"
+        />
+        <meta name="author" content="TradAItion Team" />
+        <title>TradAItion - Digitalisasi Budaya Nusantara dengan AI</title>
+
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>"
+        />
+
+        <link rel="stylesheet" href="css/style.css?v=3" />
+        <link rel="stylesheet" href="css/viewer360.css?v=3" />
+        <link rel="stylesheet" href="css/responsive.css?v=3" />
+
+        <link rel="preload" href="assets/data/regions.js" as="script" />
+    </head>
+    <body>
+        <header class="header" id="header">
+            <div
+                class="logo"
+                onclick="navigateTo('home')"
+                title="Kembali ke Beranda"
+            >
+                <span>🎭</span> TradAItion
+            </div>
+            <nav class="nav" role="navigation" aria-label="Main Navigation">
+                <a href="#home" class="nav-link active" data-page="home"
+                    >Beranda</a
+                >
+                <a href="#classify" class="nav-link" data-page="classify"
+                    >Klasifikasi</a
+                >
+                <a href="#generate" class="nav-link" data-page="generate"
+                    >Generate</a
+                >
+                <a
+                    href="#encyclopedia"
+                    class="nav-link"
+                    data-page="encyclopedia"
+                    >Ensiklopedia</a
+                >
+                <a href="#about" class="nav-link" data-page="about">Tentang</a>
+            </nav>
+            <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Toggle Menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+        </header>
+
+        <nav
+            class="mobile-nav"
+            id="mobileNav"
+            role="navigation"
+            aria-label="Mobile Navigation"
+        >
+            <a href="#home" class="mobile-nav-link" data-page="home"
+                >🏠 Beranda</a
+            >
+            <a href="#classify" class="mobile-nav-link" data-page="classify"
+                >🔍 Klasifikasi</a
+            >
+            <a href="#generate" class="mobile-nav-link" data-page="generate"
+                >🎨 Generate</a
+            >
+            <a
+                href="#encyclopedia"
+                class="mobile-nav-link"
+                data-page="encyclopedia"
+                >📚 Ensiklopedia</a
+            >
+            <a href="#about" class="mobile-nav-link" data-page="about"
+                >ℹ️ Tentang</a
+            >
+        </nav>
+
+        <main id="main-content" role="main"></main>
+
+        <footer class="footer" role="contentinfo">
+            <div class="footer-content">
+                <div class="footer-logo"><span>🎭</span> TradAItion</div>
+                <div class="footer-info">
+                    <p>
+                        Upaya Digitalisasi Budaya Nusantara<br />
+                        Menggunakan Teknologi Deep Learning & AI
+                    </p>
+                    <p class="category">
+                        🏆 Kategori Lomba:
+                        <strong>Pelestarian dan Konservasi Kebudayaan</strong>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    © 2024 TradAItion - Dibangun dengan ❤️ untuk Budaya
+                    Indonesia
+                </p>
+            </div>
+        </footer>
+
+        <div class="loading" id="loading" role="status" aria-label="Loading">
+            <div class="loading-spinner"></div>
+            <p>Memuat...</p>
+        </div>
+
+        <div id="viewer-modal" class="viewer-modal">
+            <div class="viewer-content">
+                <button id="viewer-close" class="viewer-close-btn">
+                    &times;
+                </button>
+                <h3 id="viewer-title">360° View</h3>
+                <div id="viewer-360" class="viewer-image-container">
+                    <div id="viewer-sprite" class="viewer-sprite"></div>
+                </div>
+                <p class="viewer-instructions">
+                    Tahan dan geser gambar untuk memutar
+                </p>
+            </div>
+        </div>
+
+        <script src="assets/data/regions.js"></script>
+        <script src="js/router.js?v=3"></script>
+        <script src="js/classifier.js"></script>
+        <script src="js/generator.js"></script>
+        <script src="js/viewer360.js"></script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                initRouter();
+                initMobileMenu();
+                init360Viewer(); // Inisialisasi 360 Viewer
+
+                console.log('🎭 TradAItion initialized successfully!');
+            });
+        </script>
+    </body>
+</html>
